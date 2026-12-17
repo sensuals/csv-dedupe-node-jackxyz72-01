@@ -40,6 +40,11 @@ def check_entry(text: str) -> None:
         raise ValueError(f"entry must be 1-{MAX_CHARS} characters, got {len(text)}")
     if not text.strip():
         raise ValueError("entry must not be only white space")
+    # The judged program must name its input and output paths and the
+    # Set that carries the whole-line dedupe.
+    for marker in ("/input/", "/output/", "new Set()"):
+        if marker not in text:
+            raise ValueError(f"entry is missing {marker!r}")
 
 
 def main() -> None:
